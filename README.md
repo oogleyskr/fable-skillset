@@ -110,3 +110,10 @@ baseline passed. Volatile claims in this README (stars, dates, community results
 ## License
 
 [MIT](LICENSE).
+
+## Make it complete: generate your own runbook skills
+
+The discipline skills here are half the original pack — the other half was project-specific runbook
+skills, which cannot be shipped. `docs/generate-your-own-runbook-skills.md` contains the generator
+prompt to author your own against your own systems, plus tips for running this pack well
+(raised effort recommended: `/effort xhigh`).
