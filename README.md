@@ -44,6 +44,12 @@ Each folder is a standard Claude Code skill (`<skill-name>/SKILL.md` with name +
 frontmatter). Install only the ones you want — they are independent. Skills are trigger-gated
 by their descriptions, so unused ones cost only their ~100-token description line.
 
+Two usage notes: these skills assume a model that verifies, so run your executor at raised
+reasoning effort (e.g. `/effort xhigh` in Claude Code) — some of what reads as a stronger
+model's "feel" is simply reasoning depth. And if a discipline matters enough that you want it
+guaranteed on every turn rather than trigger-gated, put that rule in your always-loaded
+CLAUDE.md instead; skills are for trigger-scoped knowledge.
+
 ## The method in brief
 
 Every skill followed **RED → author → review → GREEN** against the actual executor model:
@@ -69,10 +75,12 @@ would leave empty shells.
 
 They are, however, the highest-personal-value part of the pattern (the
 "[departing principal architect](https://github.com/tomicz/fable-5-train-opus-skills-after-it-retires)"
-framing): nobody on GitHub can write yours for you. The method section of
-[`_testing/METHODOLOGY.md`](_testing/METHODOLOGY.md) shows how to write your own — imperative
-zero-context runbook voice, copy-pasteable commands, every volatile fact date-stamped, tested
-against the model that will actually execute them.
+framing): nobody on GitHub can write yours for you. **This repo ships the generator instead:**
+[`docs/generate-your-own-runbook-skills.md`](docs/generate-your-own-runbook-skills.md) is a
+copy-paste prompt that has your model author your own runbook skills against your own systems,
+following the same authoring rules this pack was built with (zero-context runbook voice,
+verified-facts-only, derived-vs-documented labels, provenance date-stamps). Hardening method:
+[`_testing/METHODOLOGY.md`](_testing/METHODOLOGY.md).
 
 Also deliberately absent: any "be smarter" skill. A/B evidence in the community refuted
 injecting the strong model's reasoning depth into the executor — the model finds it, or it
@@ -110,10 +118,3 @@ baseline passed. Volatile claims in this README (stars, dates, community results
 ## License
 
 [MIT](LICENSE).
-
-## Make it complete: generate your own runbook skills
-
-The discipline skills here are half the original pack — the other half was project-specific runbook
-skills, which cannot be shipped. `docs/generate-your-own-runbook-skills.md` contains the generator
-prompt to author your own against your own systems, plus tips for running this pack well
-(raised effort recommended: `/effort xhigh`).
